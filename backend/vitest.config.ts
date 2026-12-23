@@ -11,6 +11,8 @@ export default defineConfig({
     env: {
       NODE_ENV: 'test',
       DATABASE_URL:
+        process.env.TEST_DATABASE_URL ||
+        (process.env.DATABASE_URL?.includes('shopsphere_test') ? process.env.DATABASE_URL : undefined) ||
         'postgresql://shopsphere:shopsphere_dev_password@localhost:5432/shopsphere_test?schema=public',
       JWT_ACCESS_SECRET: 'test_access_secret_at_least_32_characters_long',
       JWT_REFRESH_SECRET: 'test_refresh_secret_at_least_32_characters_long',
