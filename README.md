@@ -2,7 +2,26 @@
 
 > **Discover. Shop. Experience.**
 
+[![ShopSphere CI](https://github.com/likhithachakka/shopsphere/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/likhithachakka/shopsphere/actions/workflows/ci.yml)
+![TypeScript](https://img.shields.io/badge/TypeScript-5.8-3178C6?logo=typescript&logoColor=white)
+![React](https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=black)
+![Express](https://img.shields.io/badge/Express-4-000000?logo=express&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-4169E1?logo=postgresql&logoColor=white)
+![Prisma](https://img.shields.io/badge/Prisma-6-2D3748?logo=prisma&logoColor=white)
+
 ShopSphere is a full-stack, production-structured e-commerce platform built with **React, TypeScript, Vite, Tailwind CSS, shadcn/ui (Radix primitives), Express.js, Prisma ORM, PostgreSQL 16, Stripe, Cloudinary, and Nodemailer**.
+
+---
+
+## Screenshots
+
+| Storefront Homepage | Product Catalog & Filters |
+| :---: | :---: |
+| ![ShopSphere Homepage](docs/screenshots/homepage.png) | ![ShopSphere Catalog](docs/screenshots/shop-catalog.png) |
+
+| Product Detail Page | Admin Products & Inventory |
+| :---: | :---: |
+| ![ShopSphere Product Detail](docs/screenshots/product-detail.png) | ![ShopSphere Admin Products](docs/screenshots/admin-products.png) |
 
 ---
 
