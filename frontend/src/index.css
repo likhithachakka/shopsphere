@@ -1,0 +1,73 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 36 33% 97%;
+    --foreground: 20 12% 11%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 20 12% 11%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 20 12% 11%;
+
+    --primary: 144 9% 13%;
+    --primary-foreground: 36 33% 97%;
+
+    --secondary: 35 22% 92%;
+    --secondary-foreground: 20 12% 15%;
+
+    --muted: 35 22% 92%;
+    --muted-foreground: 30 7% 42%;
+
+    --accent: 18 51% 48%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 65% 48%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 34 18% 87%;
+    --input: 34 18% 84%;
+    --ring: 144 9% 13%;
+
+    --radius: 0.5rem;
+
+    --brand-sand: 35 25% 91%;
+    --brand-olive: 144 9% 13%;
+    --brand-terracotta: 18 51% 48%;
+    --brand-ink: 20 12% 11%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  h1, h2, h3 {
+    letter-spacing: -0.02em;
+  }
+}
+
+@layer utilities {
+  .font-editorial {
+    font-family: "Cormorant Garamond", Georgia, serif;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .subtle-card {
+    @apply bg-card border border-border/80 rounded-lg shadow-[0_1px_2px_rgba(23,23,23,0.03)];
+  }
+}
