@@ -50,24 +50,60 @@ const envSchema = z.object({
 });
 
 const parsed = envSchema.safeParse(process.env);
+const isVercel = Boolean(process.env.VERCEL);
+
+export const envInitError: Record<string, string[] | undefined> | null = parsed.success
+  ? null
+  : parsed.error.flatten().fieldErrors;
+
 if (!parsed.success) {
-  console.error('Invalid environment configuration:', parsed.error.flatten().fieldErrors);
-  throw new Error('Invalid environment variables');
+  console.error('Invalid environment configuration:', envInitError);
+  if (!isVercel) {
+    throw new Error('Invalid environment variables');
+  }
 }
 
+const data = parsed.success
+  ? parsed.data
+  : {
+      NODE_ENV: 'production' as const,
+      PORT: 4000,
+      LOG_LEVEL: 'info',
+      DATABASE_URL: process.env.DATABASE_URL || '',
+      FRONTEND_URL: 'http://localhost:5173',
+      CORS_ORIGINS: 'http://localhost:5173',
+      JWT_ACCESS_SECRET: '',
+      JWT_REFRESH_SECRET: '',
+      JWT_ACCESS_EXPIRES_IN: '15m',
+      JWT_REFRESH_EXPIRES_IN: '7d',
+      COOKIE_SECURE: true,
+      COOKIE_SAME_SITE: 'none' as const,
+      COOKIE_DOMAIN: undefined,
+      STRIPE_SECRET_KEY: '',
+      STRIPE_WEBHOOK_SECRET: '',
+      CLOUDINARY_CLOUD_NAME: '',
+      CLOUDINARY_API_KEY: '',
+      CLOUDINARY_API_SECRET: '',
+      CLOUDINARY_FOLDER: 'shopsphere/products',
+      SMTP_HOST: '',
+      SMTP_PORT: 587,
+      SMTP_SECURE: false,
+      SMTP_USER: '',
+      SMTP_PASS: '',
+      SMTP_FROM: 'ShopSphere <no-reply@shopsphere.dev>',
+    };
+
 export const env = {
-  ...parsed.data,
-  corsOrigins: parsed.data.CORS_ORIGINS.split(',')
+  ...data,
+  corsOrigins: data.CORS_ORIGINS.split(',')
     .map((o) => o.trim())
     .filter(Boolean),
-  isProd: parsed.data.NODE_ENV === 'production',
-  isTest: parsed.data.NODE_ENV === 'test',
-  stripeConfigured: Boolean(parsed.data.STRIPE_SECRET_KEY),
-  stripeWebhookConfigured: Boolean(parsed.data.STRIPE_WEBHOOK_SECRET),
+  isProd: data.NODE_ENV === 'production',
+  isTest: data.NODE_ENV === 'test',
+  stripeConfigured: Boolean(data.STRIPE_SECRET_KEY),
+  stripeWebhookConfigured: Boolean(data.STRIPE_WEBHOOK_SECRET),
   cloudinaryConfigured: Boolean(
-    parsed.data.CLOUDINARY_CLOUD_NAME &&
-      parsed.data.CLOUDINARY_API_KEY &&
-      parsed.data.CLOUDINARY_API_SECRET,
+    data.CLOUDINARY_CLOUD_NAME && data.CLOUDINARY_API_KEY && data.CLOUDINARY_API_SECRET,
   ),
-  smtpConfigured: Boolean(parsed.data.SMTP_HOST && parsed.data.SMTP_USER && parsed.data.SMTP_PASS),
+  smtpConfigured: Boolean(data.SMTP_HOST && data.SMTP_USER && data.SMTP_PASS),
 };

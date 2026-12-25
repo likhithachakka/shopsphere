@@ -73,6 +73,16 @@ export function createApp() {
   app.use('/api', apiLimiter);
   app.use('/api', csrfOriginCheck);
 
+  // Root service info
+  app.get('/', (_req, res) => {
+    res.json({
+      success: true,
+      service: 'ShopSphere API',
+      status: 'ok',
+      health: '/api/v1/health',
+    });
+  });
+
   // Health check
   app.get(
     '/api/v1/health',
