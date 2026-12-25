@@ -9,6 +9,9 @@
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-4169E1?logo=postgresql&logoColor=white)
 ![Prisma](https://img.shields.io/badge/Prisma-6-2D3748?logo=prisma&logoColor=white)
 
+> **Live Demo:** [https://shopsphere-sigma-peach.vercel.app](https://shopsphere-sigma-peach.vercel.app)  
+> **Live API Health:** [https://shopsphere-jrqi.vercel.app/api/v1/health](https://shopsphere-jrqi.vercel.app/api/v1/health)
+
 ShopSphere is a full-stack, production-structured e-commerce platform built with **React, TypeScript, Vite, Tailwind CSS, shadcn/ui (Radix primitives), Express.js, Prisma ORM, PostgreSQL 16, Stripe, Cloudinary, and Nodemailer**.
 
 ---
