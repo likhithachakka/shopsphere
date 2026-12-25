@@ -70,6 +70,23 @@ Required environment variables:
 - `VITE_API_URL=https://your-backend.up.railway.app/api/v1`
 - `VITE_STRIPE_PUBLISHABLE_KEY=pk_test_...`
 
+## 4b. Alternative: Deploy Both Backend & Frontend on Vercel (+ Supabase)
+
+`backend/api/index.ts` and `backend/vercel.json` allow running the Express API as a Vercel Serverless Function alongside the React frontend (two Vercel projects from the same repo):
+
+1. **Backend Vercel Project (`shopsphere-api`):**
+   - Root Directory: `backend`
+   - Framework Preset: `Other`
+   - Env vars: `NODE_ENV=production`, `DATABASE_URL` (**Supabase Transaction pooler**, port `6543`, `?pgbouncer=true&connection_limit=1`), `JWT_ACCESS_SECRET`, `JWT_REFRESH_SECRET` (distinct 32+ char strings), `COOKIE_SECURE=true`, `COOKIE_SAME_SITE=none`, `FRONTEND_URL`, `CORS_ORIGINS`.
+   - Note: Vercel serverless has a 4.5 MB body cap, so image uploads are limited to **4 MB**.
+2. **Frontend Vercel Project (`shopsphere`):**
+   - Root Directory: `frontend`
+   - Framework Preset: `Vite`
+   - Env vars: `VITE_API_URL=https://<your-backend-project>.vercel.app/api/v1` (and optional `VITE_STRIPE_PUBLISHABLE_KEY`).
+3. **Database Migrations & Seed (run once from local CLI):**
+   - Use Supabase's **Session pooler** URI (port `5432`, IPv4-compatible) for `prisma migrate deploy` and `prisma db seed`.
+   - Direct `db.<ref>.supabase.co` hosts are IPv6-only and often fail with `P1001` from IPv4 networks.
+
 ## 5. Stripe Webhook Setup
 
 1. Create a webhook endpoint in Stripe Dashboard pointing to:
